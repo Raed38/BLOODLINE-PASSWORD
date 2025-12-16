@@ -62,7 +62,7 @@ def exact_estimate(words, min_r=1, max_r=None):
 
 
 def confirm_or_exit(lines, bytes_):
-    print("\n⚠️  WARNING ⚠️")
+    print("\n WARNING ")
     print("You are about to generate a wordlist with:")
     print(f"  Lines : {lines:,}")
     print(f"  Size  : {bytes_ / (1024 * 1024):.2f} MB")
