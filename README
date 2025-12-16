@@ -1,0 +1,157 @@
+ ___ _    ___   ___  ___  _    ___ _  _ ___ 
+ | _ ) |  / _ \ / _ \|   \| |  |_ _| \| | __|
+ | _ \ |_| (_) | (_) | |) | |__ | || .` | _| 
+ |___/____\___/ \___/|___/|____|___|_|\_|___|
+                                             
+Prediction‑first wordlist generator with **exact size estimation**.
+
+⚠️ **WARNING**: This tool can freeze your system or completely fill your disk. It will NOT protect you from yourself.
+
+---
+
+## 📌 What is BLOODLINE?
+
+BLOODLINE is a CLI wordlist generator designed for **targeted password attacks**.
+Unlike traditional tools, it shows you the **exact number of lines and exact file size (in bytes)** *before* generating anything.
+
+No guessing. No approximations.
+
+---
+
+## ⚙️ Requirements
+
+* Python 3.8+
+* Linux / Kali Linux
+
+---
+
+## 🛠 Installation
+
+```bash
+chmod +x bloodline.py
+```
+
+(Optional – system wide):
+
+```bash
+sudo mv bloodline.py /usr/local/bin/bloodline
+```
+
+---
+
+## 🚀 Usage
+
+### 1️⃣ Show exact estimation only
+
+```bash
+./bloodline.py -i admin,root,password --estimate
+```
+
+Output example:
+
+```
+LINES: 3,628,800
+BYTES: 61,689,600
+MB: 58.86
+```
+
+---
+
+### 2️⃣ Generate wordlist (with confirmation)
+
+```bash
+./bloodline.py -i admin,root,password --generate -o wordlist.txt
+```
+
+You will see:
+
+```
+⚠️  WARNING ⚠️
+You are about to generate a wordlist with:
+  Lines : 3,628,800
+  Size  : 58.86 MB
+Type YES to continue:
+```
+
+Type **YES** (uppercase) to continue.
+
+---
+
+### 3️⃣ Use min / max permutation length
+
+```bash
+./bloodline.py -i admin,root,password --min 2 --max 3 --estimate
+```
+
+```bash
+./bloodline.py -i admin,root,password --min 2 --max 3 --generate
+```
+
+---
+
+### 4️⃣ Read words from file
+
+```bash
+./bloodline.py -i words.txt --estimate
+```
+
+---
+
+### 5️⃣ Words with spaces or symbols
+
+Always wrap input with quotes:
+
+```bash
+./bloodline.py -i "admin,root,pass word,123!" --estimate
+```
+
+---
+
+## 🧠 How estimation works
+
+* Uses mathematical permutation formulas
+* Counts **UTF‑8 bytes** for every word
+* Includes newline characters
+* Resulting size is **byte‑exact**
+
+The estimated size will always match the final file size.
+
+---
+
+## ⚠️ Important Notes
+
+* BLOODLINE is **NOT memory‑safe** by design
+* Large inputs can:
+
+  * Freeze your system
+  * Fill your disk
+  * Crash your session
+* Always run `--estimate` first
+
+---
+
+## 🎯 Intended Use
+
+* Penetration testing
+* CTFs
+* Lab environments
+* Targeted wordlist generation
+
+---
+
+## 📂 Category (Kali Linux)
+
+```
+Password Attacks → Wordlists
+```
+
+---
+
+## 🧾 License
+
+MIT License
+
+---
+
+## ✍️ Author
+Raed38
