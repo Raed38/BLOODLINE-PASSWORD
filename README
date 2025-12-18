@@ -18,6 +18,12 @@ No guessing. No approximations.
 
 ---
 
+how it works ?
+1-takes a list of words that are possible to be the password.
+2-calculates all possible permutations of the words (from length 1 up to full length).
+3-estimates total password count and expected file size before generating.
+4-generates a complete wordlist file (wordlist.txt) containing all combinations.
+
 ## ⚙️ Requirements
 
 * Python 3.8+
